@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+  </head>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="main.js" defer></script>
+
+  </script>
+  <body>
+    <!-- <header class="navbar"> -->
+    <nav class="navbar-mobile">
+      <!-- Hidden checkbox to store the toggle state -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+
+      <!-- Hamburger icon label linked to the checkbox -->
+      <label for="menu-toggle" class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <!-- The actual navigation links -->
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button onclick="increaseCount()">Click Me</button>
+
+    <p>Count: <span id="count">0</span></p>
+  </body>
+</html>

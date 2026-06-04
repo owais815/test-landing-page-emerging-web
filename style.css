@@ -1,0 +1,236 @@
+body {
+  background: #40e0d0; /* fallback for old browsers */
+
+  background: linear-gradient(
+    to right,
+    #ff0080,
+    #ff8c00,
+    #40e0d0
+  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar Wrapper */
+.navbar {
+  position: sticky; /* Stays at the top while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle bottom shadow */
+  z-index: 1000; /* Ensures it stays above other content */
+}
+
+/* Center Container */
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto; /* Centers the content wrapper */
+  padding: 0 20px;
+  height: 70px; /* Defines navbar height */
+  display: flex;
+  justify-content: space-between; /* Pushes logo left, links right */
+  align-items: center; /* Centers items vertically */
+}
+
+/* Logo Styling */
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333333;
+  text-decoration: none; /* Removes default underline */
+}
+
+/* Links Wrapper */
+.nav-links {
+  display: flex;
+  gap: 20px; /* Spacing between links */
+}
+
+/* Individual Link Styling */
+.nav-item {
+  text-decoration: none;
+  color: #666666;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s ease; /* Smooth hover color transition */
+}
+
+/* Hover & Active States */
+.nav-item:hover,
+.nav-item.active {
+  color: #007bff; /* Changes color to brand blue */
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  margin: 50px auto;
+  border: 1px solid #ccc;
+  background-color: white;
+  padding: 20px;
+  border-radius: 4px;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.form input {
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.form button {
+  padding: 10px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Base navigation styling */
+.navbar-mobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #333;
+  color: white;
+  position: relative;
+}
+
+/* Hide the actual checkbox input completely */
+.menu-toggle {
+  display: none;
+}
+.bounce-box {
+  width: 50px;
+  height: 50px;
+  background-color: #007bff;
+  border-radius: 50%;
+
+  /* Applying Animation Properties */
+  animation-name: bounceX;
+  animation-duration: 0.6s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+
+/* Defining the actual movement path */
+@keyframes bounceY {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-80px); /* Moves up 30 pixels */
+  }
+}
+
+/* Style the hamburger icon trigger button */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Style individual horizontal lines inside the hamburger icon */
+.hamburger .bar {
+  height: 3px;
+  width: 100%;
+  background-color: white;
+  border-radius: 10px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hidden menu styling for mobile devices */
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #333;
+  max-height: 0; /* Keeps menu collapsed by default */
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+}
+
+.nav-links li {
+  padding: 15px;
+  text-align: center;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+}
+
+/* --- THE TOGGLE LOGIC --- */
+
+/* 1. Expand the menu when the checkbox is checked */
+.menu-toggle:checked ~ .nav-links {
+  max-height: 300px; /* Large enough value to reveal your links */
+}
+
+/* 2. Optional: Animate hamburger icon into an "X" when checked */
+.menu-toggle:checked ~ .hamburger .bar:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menu-toggle:checked ~ .hamburger .bar:nth-child(2) {
+  opacity: 0; /* Hides middle line */
+}
+
+.menu-toggle:checked ~ .hamburger .bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  .navbar {
+    padding: 0 20px; /* Adds horizontal padding on small devices */
+  }
+  .nav-container {
+    height: 80px; /* Increases navbar height for better spacing */
+  }
+  .nav-logo {
+    font-size: 1.75rem; /* Increases logo size for better visibility */
+  }
+  .nav-links {
+    gap: 30px; /* Increases spacing between links */
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+}
+
+/* Defining the actual movement path */
+@keyframes bounceX {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-80px); /* Moves left 80   pixels */
+  }
+}
